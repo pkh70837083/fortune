@@ -853,7 +853,7 @@ h1, h2, h3, .serif { font-family: "Hahmlet", "Nanum Myeongjo", serif; }
   gap: 10px;
 }
 @media (min-width: 560px) {
-  .link-row { grid-template-columns: repeat(3, 1fr); }
+  .link-row { grid-template-columns: repeat(2, 1fr); }
 }
 .link-btn {
   display: inline-flex;
@@ -882,6 +882,48 @@ h1, h2, h3, .serif { font-family: "Hahmlet", "Nanum Myeongjo", serif; }
 }
 .link-btn.primary:hover { background: linear-gradient(135deg, #EFD06A, #C79C2E); border-color: var(--gold-bright); }
 
+/* ---------- 🎧 태준선생 무료 오디오북 강조 버튼 ---------- */
+.audiobook-cta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 16px;
+  padding: 15px 16px;
+  border-radius: var(--radius);
+  border: 1px solid #FFD37A;
+  background: linear-gradient(135deg, #FF3B3B 0%, #E01A22 55%, #A50E16 100%);
+  color: #FFFFFF;
+  text-decoration: none;
+  box-shadow: 0 10px 26px rgba(224, 26, 34, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+.audiobook-cta:hover { filter: brightness(1.08); box-shadow: 0 12px 32px rgba(224, 26, 34, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.25); }
+.audiobook-cta:active { transform: scale(0.985); }
+.audiobook-cta:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px; }
+.audiobook-cta .ab-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.audiobook-cta .ab-title { font-size: 1.08rem; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; word-break: keep-all; }
+.audiobook-cta .ab-emoji { margin-right: 2px; }
+.audiobook-cta .ab-sub { font-size: 0.82rem; font-weight: 600; color: rgba(255, 255, 255, 0.92); line-height: 1.35; word-break: keep-all; }
+.audiobook-cta .ab-play {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: #D3161D;
+  font-size: 0.9rem;
+  padding-left: 2px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+}
+@media (max-width: 420px) {
+  .audiobook-cta { padding: 13px 13px; gap: 10px; }
+  .audiobook-cta .ab-title { font-size: 0.98rem; }
+  .audiobook-cta .ab-play { width: 36px; height: 36px; font-size: 0.8rem; }
+}
 </style>
 </head>
 <body>
@@ -1052,11 +1094,18 @@ h1, h2, h3, .serif { font-family: "Hahmlet", "Nanum Myeongjo", serif; }
     </section>
   </main>
 
+  <a class="audiobook-cta" href="https://www.youtube.com/playlist?list=PLMxLajcopkeo" target="_blank" rel="noopener" aria-label="태준선생 유튜브 무료 오디오북 듣기 — 매일 아침 7시, 출퇴근길 10분 무료 듣기 (유튜브 재생목록)">
+    <span class="ab-text">
+      <span class="ab-title"><span class="ab-emoji" aria-hidden="true">🎧</span> 태준선생 유튜브 무료 오디오북 듣기</span>
+      <span class="ab-sub">매일 아침 7시 · 출퇴근길 10분 무료 듣기</span>
+    </span>
+    <span class="ab-play" aria-hidden="true">▶</span>
+  </a>
+
   <section class="related-card" aria-label="함께 보면 좋은 곳">
     <h2>함께 보면 좋은 곳</h2>
     <div class="link-row">
       <a class="link-btn primary" href="https://pkh70837083.github.io/naming/" target="_blank" rel="noopener">태준선생 성명학 보기</a>
-      <a class="link-btn" href="https://www.youtube.com/@taejun7499" target="_blank" rel="noopener">태준선생 유튜브</a>
       <a class="link-btn" href="https://kmong.com/@태준선생" target="_blank" rel="noopener">크몽 전자책</a>
     </div>
   </section>
